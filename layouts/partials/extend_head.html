@@ -30,3 +30,258 @@ document.addEventListener("DOMContentLoaded", function() {
   }
 });
 </script>
+
+<!-- FlowAnRiver Christmas | December 24–31 (UTC+8) -->
+<style>
+html.fr-xmas body {
+  background: radial-gradient(ellipse at 50% 0%, #426249 0%, #234632 40%, #142e24 90%) fixed !important;
+}
+html.fr-xmas.fr-xmas-home .main { background: transparent !important; color: #f7ebd3; }
+html.fr-xmas .header {
+  --primary: #fff2d9; --secondary: #d4c4a4; --theme: #213e2e;
+  --border: #607357; --code-bg: #38563c;
+  background: #173629 !important; border-color: #887847 !important;
+}
+html.fr-xmas .header .logo a,
+html.fr-xmas .fr-header-nav #menu > li > a,
+html.fr-xmas .fr-header-nav #menu > li > details > summary,
+html.fr-xmas .fr-header-nav .fr-header-icon,
+html.fr-xmas .fr-header-nav .fr-dropdown-trigger,
+html.fr-xmas .fr-header-nav #theme-toggle { color: #fff2d9 !important; }
+html.fr-xmas .fr-header-nav #menu { background: #173629 !important; }
+html.fr-xmas .fr-header-nav #menu > li { border-color: #52654e; }
+html.fr-xmas .fr-header-nav #hamburger span { background: #fff2d9 !important; }
+html.fr-xmas .fr-header-nav .fr-header-dropdown-menu,
+html.fr-xmas .fr-header-nav .fr-language-options,
+html.fr-xmas .fr-header-nav .fr-mobile-search-panel { background: #213e2e !important; border-color: #607357 !important; }
+html.fr-xmas .fr-header-nav .fr-header-dropdown-menu a,
+html.fr-xmas .fr-header-nav .fr-language-options a,
+html.fr-xmas .fr-header-nav .fr-language-current { color: #fff2d9 !important; }
+html.fr-xmas .fr-header-nav .fr-header-dropdown-menu a:hover,
+html.fr-xmas .fr-header-nav .fr-language-options a:hover { background: #38563c !important; }
+html.fr-xmas .fr-header-search { background: #fffaf0 !important; border-color: #c2a86d !important; }
+html.fr-xmas .fr-header-search input,
+html.fr-xmas .fr-header-search button { color: #284634 !important; }
+html.fr-xmas.fr-xmas-home .fr-title,
+html.fr-xmas.fr-xmas-home .fr-post-title,
+html.fr-xmas.fr-xmas-home .fr-letters-link { color: #fff3df !important; }
+html.fr-xmas.fr-xmas-home .fr-eyebrow,
+html.fr-xmas.fr-xmas-home .fr-posts-heading,
+html.fr-xmas.fr-xmas-home .fr-posts-all,
+html.fr-xmas.fr-xmas-home .fr-scroll-text,
+html.fr-xmas.fr-xmas-home .fr-post-tag { color: #ebcb8d !important; }
+html.fr-xmas.fr-xmas-home .fr-sub,
+html.fr-xmas.fr-xmas-home .fr-letters-desc,
+html.fr-xmas.fr-xmas-home .fr-post-meta,
+html.fr-xmas.fr-xmas-home .fr-music-label { color: #e2d8c0 !important; }
+html.fr-xmas.fr-xmas-home .fr-rule { background: #d4ac63 !important; }
+html.fr-xmas.fr-xmas-home .fr-post-item,
+html.fr-xmas.fr-xmas-home .fr-posts-header { border-color: #ffffff30 !important; }
+html.fr-xmas .fr-xmas-greeting {
+  color: #edc783; text-align: center; font: italic 24px/1.5 Georgia, serif;
+  margin: 0 0 24px; letter-spacing: .025em;
+}
+
+/* Header wreath */
+.fr-xmas-letter { display: inline-block; width: .90em; position: relative; text-align: center; color: transparent; }
+.fr-xmas-wreath {
+  position: absolute; width: .89em; height: .89em; left: 50%; top: 53%;
+  transform: translate(-50%, -50%); pointer-events: none; line-height: 1;
+}
+.fr-xmas-wreath::before { content: ""; position: absolute; inset: .11em; border: .1em solid #416745; border-radius: 50%; }
+.fr-xmas-leaf {
+  position: absolute; left: 50%; top: 50%; width: .28em; height: .12em;
+  border-radius: 85% 8% 85% 8%; background: var(--leaf);
+  transform: translate(-50%, -50%) rotate(var(--angle)) translateX(.32em) rotate(47deg);
+}
+.fr-xmas-leaf::after {
+  content: ""; position: absolute; width: 85%; height: 90%; left: 12%; top: 64%;
+  border-radius: 8% 85% 8% 85%; background: #83a06f; transform: rotate(-55deg);
+}
+.fr-xmas-berry { position: absolute; width: .12em; height: .12em; border-radius: 50%; background: #d6534e; box-shadow: .06em .04em 0 -.015em #a93f38; }
+.fr-xmas-berry:nth-last-child(3) { top: .12em; left: .62em; }
+.fr-xmas-berry:nth-last-child(2) { top: .61em; left: .13em; }
+.fr-xmas-berry:last-child { top: .70em; left: .59em; }
+
+/* Warm Christmas lights */
+.fr-xmas-host { position: relative; }
+.fr-xmas-lights {
+  position: absolute; top: 0; left: 0; right: 0; height: 15px; overflow: hidden;
+  display: flex; justify-content: space-around; align-items: flex-start;
+  pointer-events: none; z-index: 2; user-select: none;
+}
+.fr-xmas-lights::before {
+  content: ""; position: absolute; top: -6px; left: -2%; width: 104%; height: 13px;
+  border-bottom: 1px solid #89906c; border-radius: 0 0 50% 50%;
+}
+.fr-xmas-bulb {
+  position: relative; margin-top: var(--hang); width: 5px; height: 8px; border-radius: 55%;
+  background: var(--bulb); box-shadow: 0 0 8px 2px var(--glow);
+  animation: fr-xmas-glimmer var(--twinkle) ease-in-out infinite alternate;
+  animation-delay: var(--delay);
+}
+.fr-xmas-bulb::before { content: ""; position: absolute; width: 3px; height: 3px; left: 1px; top: -3px; background: #758366; border-radius: 1px; }
+@keyframes fr-xmas-glimmer { from { opacity: .58; } to { opacity: 1; } }
+
+/* Falling snow */
+.fr-xmas-snow { position: fixed; inset: 0; z-index: 1100; overflow: hidden; pointer-events: none; user-select: none; contain: layout paint style; }
+.fr-xmas-flake { position: absolute; left: var(--left); top: -25px; opacity: var(--opacity); animation: fr-xmas-fall var(--duration) linear infinite; animation-delay: var(--delay); }
+.fr-xmas-core { display: block; width: var(--size); height: var(--size); animation: fr-xmas-drift var(--sway) ease-in-out infinite alternate; animation-delay: var(--delay); }
+.fr-xmas-dot { border-radius: 50%; background: #fff; box-shadow: 0 0 2px 1px #92a6b34d; }
+.fr-xmas-star { color: #fff9ef; font: var(--size)/1 Arial, sans-serif; text-shadow: 0 0 2px #8dabb9; }
+@keyframes fr-xmas-fall { from { transform: translate3d(0,0,0); } to { transform: translate3d(var(--wind),calc(100vh + 55px),0); } }
+@keyframes fr-xmas-drift { from { transform: translateX(-10px) rotate(-25deg); } to { transform: translateX(14px) rotate(45deg); } }
+
+/* Footer and simple snowy landscape */
+html.fr-xmas .footer.fr-footer { background: #173629 !important; border-color: #887847 !important; color: #e4d9c0; }
+html.fr-xmas .fr-footer-logo,
+html.fr-xmas .fr-footer-column a,
+html.fr-xmas .fr-footer-social a { color: #fff2d9 !important; }
+html.fr-xmas .fr-footer-column a:hover { color: #ebcb8d !important; }
+html.fr-xmas .fr-footer-heading,
+html.fr-xmas .fr-footer-tagline,
+html.fr-xmas .fr-footer-bottom { color: #d8c7a9 !important; }
+html.fr-xmas .fr-footer-social a,
+html.fr-xmas .fr-footer-bottom { border-color: #607357 !important; }
+html.fr-xmas .fr-footer-social a:hover { background: #38563c !important; }
+.fr-xmas-footer-note { text-align: center; color: #e4c382; font-family: Georgia, serif; margin: 0 0 30px; }
+.fr-xmas-footer-note strong { display: block; font-size: 25px; font-weight: 400; font-style: italic; line-height: 1.4; }
+.fr-xmas-footer-note small { color: #dfd8c4; display: block; margin-top: 8px; font-size: 13px; }
+.fr-xmas-scene { position: relative; height: 82px; background: #173629; overflow: hidden; pointer-events: none; }
+.fr-xmas-scene::before,
+.fr-xmas-scene::after { content: ""; position: absolute; left: -10%; width: 120%; height: 70px; border-radius: 50% 50% 0 0; }
+.fr-xmas-scene::before { background: #d5e1de; bottom: -42px; transform: rotate(-1deg); }
+.fr-xmas-scene::after { background: #f7f5ee; bottom: -50px; transform: rotate(1deg); }
+.fr-xmas-tree { position: absolute; bottom: 11px; left: var(--tree-left); width: 42px; height: 60px; z-index: 1; transform: scale(var(--tree-scale)); transform-origin: bottom center; }
+.fr-xmas-tree::before { content: ""; position: absolute; width: 5px; height: 13px; left: 18px; bottom: 0; background: #8d7257; }
+.fr-xmas-tree::after { content: ""; position: absolute; inset: 0 0 8px; background: linear-gradient(155deg,#eaf2e8 0%,#eaf2e8 14%,#6b8d65 16%,#52745a 58%,#3d624c 100%); clip-path: polygon(50% 0, 18% 40%, 32% 40%, 8% 68%, 24% 68%, 0 100%, 100% 100%, 76% 68%, 92% 68%, 68% 40%, 82% 40%); }
+.fr-xmas-santa { position: absolute; z-index: 2; right: 15%; bottom: 8px; font-size: 38px; line-height: 1; white-space: nowrap; }
+.fr-xmas-santa small { font-size: 19px; }
+@media (max-width: 768px) {
+  .fr-xmas-lights { height: 12px; }
+  .fr-xmas-bulb { width: 4px; height: 6px; box-shadow: 0 0 5px 1px var(--glow); }
+  .fr-xmas-scene { height: 65px; }
+  .fr-xmas-santa { font-size: 30px; right: 15%; }
+  .fr-xmas-tree { width: 33px; height: 48px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fr-xmas-snow { display: none; }
+  .fr-xmas-bulb { animation: none; }
+}
+</style>
+<script>
+(function () {
+  "use strict";
+  function init() {
+    var root = document.documentElement;
+    var header = document.querySelector("header.header");
+    var hero = document.querySelector(".fr-hero");
+    var footer = document.querySelector("footer.fr-footer");
+    var brand = document.querySelector(".fr-header-nav .logo a");
+    var brandText = null, snow = null, lights = null, note = null;
+    var scene = null, greeting = null, timer = null, positioned = false;
+    function element(cls, tag) {
+      var el = document.createElement(tag || "span"); el.className = cls; return el;
+    }
+    function decorative(el) { el.setAttribute("aria-hidden", "true"); return el; }
+    function rand(min, max) { return min + Math.random() * (max-min); }
+    function remove(el) { if (el && el.parentNode) el.parentNode.removeChild(el); }
+    function enable() {
+      if (root.classList.contains("fr-xmas")) return;
+      root.classList.add("fr-xmas");
+      if (hero) {
+        root.classList.add("fr-xmas-home");
+        greeting = element("fr-xmas-greeting", "div"); greeting.textContent = "Merry Christmas";
+        var sub = hero.querySelector(".fr-sub");
+        if (sub) sub.parentNode.insertBefore(greeting, sub.nextSibling); else hero.appendChild(greeting);
+      }
+      if (brand && !brand.children.length && brand.textContent.trim() === "FlowAnRiver") {
+        brandText = brand.textContent; brand.textContent = "Fl";
+        var letter = element("fr-xmas-letter"); letter.textContent = "o";
+        var wreath = decorative(element("fr-xmas-wreath"));
+        var greens = ["#466d47","#688d57","#789a62","#355b43"];
+        for (var n=0;n<18;n++) {
+          var leaf = element("fr-xmas-leaf");
+          leaf.style.setProperty("--angle",(n*20)+"deg");
+          leaf.style.setProperty("--leaf",greens[n%4]); wreath.appendChild(leaf);
+        }
+        for (var b=0;b<3;b++) wreath.appendChild(element("fr-xmas-berry"));
+        letter.appendChild(wreath); brand.appendChild(letter);
+        brand.appendChild(document.createTextNode("wAnRiver"));
+      }
+      if (header) {
+        if (window.getComputedStyle(header).position === "static") {
+          header.classList.add("fr-xmas-host"); positioned = true;
+        }
+        lights = decorative(element("fr-xmas-lights","div"));
+        var colors = [["#edc566","#e3af5690"],["#cc4e4c","#bc655590"],["#88c59a","#76a38990"]];
+        var bulbs = Math.max(8,Math.min(36,Math.round(window.innerWidth/51)));
+        for (var i=0;i<bulbs;i++) {
+          var lamp = element("fr-xmas-bulb"), c = colors[i%3];
+          lamp.style.setProperty("--bulb",c[0]); lamp.style.setProperty("--glow",c[1]);
+          lamp.style.setProperty("--hang", (i%2?6:4)+"px");
+          lamp.style.setProperty("--twinkle",rand(1.8,3.4)+"s"); lamp.style.setProperty("--delay",-rand(0,3)+"s");
+          lights.appendChild(lamp);
+        }
+        header.appendChild(lights);
+      }
+      if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        snow = decorative(element("fr-xmas-snow","div"));
+        var count = window.innerWidth<=768?26:64;
+        for (var j=0;j<count;j++) {
+          var flake=element("fr-xmas-flake"), star=j%6===0, duration=rand(11,25);
+          var core=element("fr-xmas-core "+(star?"fr-xmas-star":"fr-xmas-dot"));
+          if(star) core.textContent="❄";
+          flake.style.setProperty("--left",rand(0,100)+"%");
+          flake.style.setProperty("--size",rand(star?7:2,star?13:5.5)+"px");
+          flake.style.setProperty("--opacity",rand(.35,.86));
+          flake.style.setProperty("--duration",duration+"s");
+          flake.style.setProperty("--delay",-rand(0,duration)+"s");
+          flake.style.setProperty("--wind",rand(-28,52)+"px");
+          flake.style.setProperty("--sway",rand(2.5,5)+"s");
+          flake.appendChild(core); snow.appendChild(flake);
+        }
+        document.body.appendChild(snow);
+      }
+      if (footer) {
+        note = element("fr-xmas-footer-note","div");
+        var title=element("","strong"), subtext=element("","small");
+        title.textContent="Merry Christmas & Happy New Year";
+        subtext.textContent="May peace and warmth be with you.";
+        note.appendChild(title); note.appendChild(subtext);
+        footer.insertBefore(note,footer.firstChild);
+        scene=decorative(element("fr-xmas-scene","div"));
+        [4,11,82,90].forEach(function(left,index) {
+          var tree=element("fr-xmas-tree");
+          tree.style.setProperty("--tree-left",left+"%");
+          tree.style.setProperty("--tree-scale",index%2 ? .78 : 1);
+          scene.appendChild(tree);
+        });
+        var santa=element("fr-xmas-santa"), gift=element("","small");
+        santa.textContent="🎅"; gift.textContent="🎁"; santa.appendChild(gift); scene.appendChild(santa);
+        footer.parentNode.insertBefore(scene,footer.nextSibling);
+      }
+    }
+    function disable() {
+      root.classList.remove("fr-xmas","fr-xmas-home");
+      [snow,lights,note,scene,greeting].forEach(remove);
+      snow=lights=note=scene=greeting=null;
+      if (brand && brandText!==null) { brand.textContent=brandText; brandText=null; }
+      if (header && positioned) header.classList.remove("fr-xmas-host");
+      positioned=false;
+    }
+    function sync() {
+      window.clearTimeout(timer);
+      var now = new Date(Date.now()+8*60*60*1000);
+      if(now.getUTCMonth()===11 && now.getUTCDate()>=24) enable(); else disable();
+      var midnight=new Date(now.getTime()); midnight.setUTCHours(24,0,0,0);
+      timer=window.setTimeout(sync,midnight.getTime()-now.getTime()+30);
+    }
+    sync();
+    window.addEventListener("pageshow",sync);
+    document.addEventListener("visibilitychange",function(){ if(!document.hidden) sync(); });
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init);
+  else init();
+}());
+</script>
