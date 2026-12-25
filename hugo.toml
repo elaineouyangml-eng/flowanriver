@@ -55,7 +55,7 @@ defaultContentLanguageInSubdir = false
 
 [[params.socialIcons]]
   name = "x"
-  url = "https://x.com/Elaineoyml"
+  href="https://x.com/flowanriver"
 
 [[menus.main]]
   name = "Home"
