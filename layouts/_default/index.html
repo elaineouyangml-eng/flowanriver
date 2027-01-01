@@ -339,6 +339,183 @@
     font-size: 0.62rem;
   }
 }
+   
+/* FlowAnRiver 2027 New Year */
+
+.fr-hero-brand {
+  margin-bottom: 1.5rem;
+}
+
+.fr-eyebrow {
+  color: var(--fr-muted, #526E78);
+}
+
+.fr-newyear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.fr-year {
+  font-family: Georgia, serif;
+  font-size: clamp(4.5rem, 10vw, 7rem);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--fr-text, #324E59);
+  animation: fr-2027-reveal 1.8s ease-out both;
+}
+
+.fr-sparkle {
+  font-size: 1.4rem;
+  color: var(--fr-gold, #9B8255);
+  animation: fr-2027-twinkle 3.5s ease-in-out infinite;
+}
+
+.fr-sparkle:last-child {
+  animation-delay: 1.2s;
+}
+
+@keyframes fr-2027-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    letter-spacing: 0.14em;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: 0.03em;
+  }
+}
+
+@keyframes fr-2027-twinkle {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+/* New homepage title */
+
+.fr-hero .fr-title {
+  font-family: Georgia, serif !important;
+  font-size: clamp(1.8rem, 4.5vw, 2.8rem) !important;
+  color: var(--fr-text, #324E59) !important;
+  padding: 0;
+  margin: 0.8rem 0 1rem;
+}
+
+.fr-title::after {
+  display: none;
+}
+
+.fr-hero .fr-sub {
+  color: var(--fr-muted, #526E78);
+  margin-bottom: 1.5rem;
+  font-size: clamp(1rem, 1.6vw, 1.3rem);
+}
+
+/* Animated river */
+
+.fr-river {
+  width: min(280px, 78vw);
+  height: auto;
+  margin: 0 auto 2rem;
+  overflow: visible;
+  animation: fr-river-flow 7s ease-in-out infinite;
+}
+
+.fr-river-layer {
+  fill: none;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  animation: fr-river-draw 2.4s ease-out both;
+}
+
+.fr-river-blue {
+  stroke: #68838C;
+  stroke-width: 1.8;
+}
+
+.fr-river-gold {
+  stroke: var(--fr-gold, #9B8255);
+  stroke-width: 1.2;
+  animation-delay: 0.4s;
+}
+
+@keyframes fr-river-draw {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes fr-river-flow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+/* Misty blue journal colors */
+
+.fr-journal-zone {
+  background: linear-gradient(
+    180deg,
+    rgba(104, 131, 140, 0.09),
+    transparent
+  );
+}
+
+.fr-journal-leaf,
+.fr-posts-kicker,
+.fr-posts-all,
+.fr-posts-language-note,
+.fr-post-tag,
+.fr-post-meta,
+.fr-scroll-text {
+  color: var(--fr-muted, #526E78);
+}
+
+.fr-posts-heading,
+.fr-post-title {
+  color: var(--fr-text, #324E59);
+}
+
+.fr-posts-header,
+.fr-post-item {
+  border-color: var(--fr-line, #B9CCCF);
+}
+
+.fr-scroll-line {
+  background: linear-gradient(
+    to bottom,
+    var(--fr-gold, #9B8255),
+    transparent
+  );
+}
+
+@media (max-width: 768px) {
+  .fr-newyear {
+    gap: 0.8rem;
+  }
+
+  .fr-sparkle {
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fr-year,
+  .fr-sparkle,
+  .fr-river,
+  .fr-river-layer {
+    animation: none;
+  }
+}
+
 </style>
 
 <!-- HERO -->
