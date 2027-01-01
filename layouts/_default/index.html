@@ -195,6 +195,45 @@
 }
 
 /* =========================
+   Letters to the Future
+========================= */
+
+.fr-letters-entry {
+  text-align: center;
+  padding: 0 20px 45px;
+}
+
+.fr-letters-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--fr-text, #324E59);
+  font-family: Georgia, serif;
+  font-size: 1.1rem;
+  font-weight: 400;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.fr-letters-link:hover {
+  color: var(--fr-gold, #9B8255);
+}
+
+.fr-letters-icon {
+  color: var(--fr-gold, #9B8255);
+  font-size: 1.4rem;
+}
+
+.fr-letters-desc {
+  margin: 10px 0 0;
+  color: var(--fr-muted, #526E78);
+  font-family: Georgia, serif;
+  font-size: 0.85rem;
+  font-style: italic;
+  line-height: 1.7;
+}
+
+/* =========================
    Journal Transition
 ========================= */
 
@@ -376,6 +415,18 @@
     font-size: 1.1rem;
   }
 
+  .fr-letters-entry {
+    padding: 0 15px 35px;
+  }
+
+  .fr-letters-link {
+    font-size: 1rem;
+  }
+
+  .fr-letters-desc {
+    font-size: 0.8rem;
+  }
+
   .fr-journal-zone {
     padding-top: 2rem;
     border-radius: 50% 50% 0 0 / 20px 20px 0 0;
@@ -505,6 +556,65 @@
     </div>
 
   </div>
+
+</div>
+
+<!-- =========================
+     LETTERS TO THE FUTURE
+========================= -->
+
+{{- $lettersURL := "/letters/" -}}
+
+{{- if ne .Lang "en" -}}
+
+  {{- $lettersURL = printf "/%s/letters/" .Lang -}}
+
+{{- end -}}
+
+{{- $lettersTitle := "Letters to the Future" -}}
+
+{{- $lettersDesc := "Write a letter to your future self." -}}
+
+{{- if eq .Lang "zh" -}}
+
+  {{- $lettersTitle = "写给未来的自己" -}}
+  {{- $lettersDesc = "留一封信，给未来的你。" -}}
+
+{{- else if eq .Lang "ja" -}}
+
+  {{- $lettersTitle = "未来の自分への手紙" -}}
+  {{- $lettersDesc = "未来の自分へ、手紙を書いてみませんか。" -}}
+
+{{- else if eq .Lang "ko" -}}
+
+  {{- $lettersTitle = "미래의 나에게 쓰는 편지" -}}
+  {{- $lettersDesc = "미래의 나에게 편지를 남겨 보세요." -}}
+
+{{- else if eq .Lang "vi" -}}
+
+  {{- $lettersTitle = "Lá thư gửi đến tương lai" -}}
+  {{- $lettersDesc = "Viết một lá thư cho chính mình trong tương lai." -}}
+
+{{- else if eq .Lang "fil" -}}
+
+  {{- $lettersTitle = "Liham para sa Hinaharap" -}}
+  {{- $lettersDesc = "Sumulat ng liham para sa sarili mo sa hinaharap." -}}
+
+{{- end -}}
+
+<div class="fr-letters-entry">
+
+  <a class="fr-letters-link" href="{{ $lettersURL }}">
+
+    <span class="fr-letters-icon" aria-hidden="true">✉</span>
+
+    <span>{{ $lettersTitle }} ↗</span>
+
+  </a>
+
+  <p class="fr-letters-desc">
+    {{ $lettersDesc }}
+  </p>
 
 </div>
 
