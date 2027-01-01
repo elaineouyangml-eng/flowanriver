@@ -1,102 +1,457 @@
 
 {{ define "main" }}
+
 <style>
+/* FlowAnRiver 2027 Homepage */
+
 .fr-hero {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 80vh;
+  min-height: 76vh;
   text-align: center;
-  padding: 4rem 2rem 3rem;
+  padding: 4rem 1.5rem 3rem;
 }
-.fr-eyebrow { font-size: 0.65rem; letter-spacing: 0.22em; color: #b0aa9a; text-transform: uppercase; margin-bottom: 1.5rem; }
-.fr-title { font-size: 2rem; font-weight: 400; color: #1e1c18; margin-bottom: 1.2rem; line-height: 1.3; }
-.fr-rule { width: 32px; height: 1px; background: #c8c0a8; margin: 0 auto 1.2rem; border: none; }
-.fr-sub { font-size: 0.85rem; color: #9a9488; line-height: 2; margin-bottom: 2rem; }
-.fr-music { display: flex; align-items: center; gap: 8px; margin-bottom: 3rem; opacity: 0.7; }
-.fr-music-bars { display: flex; align-items: flex-end; gap: 2px; height: 12px; }
-.fr-music-bars span { width: 2px; border-radius: 1px; background: #b0a888; animation: mw 1.2s ease-in-out infinite; }
-.fr-music-bars span:nth-child(2) { animation-delay: 0.2s; }
-.fr-music-bars span:nth-child(3) { animation-delay: 0.4s; }
-.fr-music-bars span:nth-child(4) { animation-delay: 0.15s; }
-.fr-music-bars span:nth-child(5) { animation-delay: 0.35s; }
-@keyframes mw { 0%,100% { height: 3px; } 50% { height: 11px; } }
-.fr-music-label { font-size: 0.65rem; color: #b8b0a0; letter-spacing: 0.1em; }
-.fr-scroll { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-.fr-scroll-line { width: 1px; height: 32px; background: linear-gradient(to bottom, #c8c0a8, transparent); }
-.fr-scroll-text { font-size: 0.6rem; letter-spacing: 0.16em; color: #c8c0a8; text-transform: uppercase; }
 
-/* Letters entry */
+.fr-eyebrow {
+  font-size: 0.68rem;
+  letter-spacing: 0.28em;
+  color: var(--fr-muted, #526E78);
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+/* Animated 2027 */
+
+.fr-newyear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  margin-bottom: 0.8rem;
+}
+
+.fr-year {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(4.5rem, 10vw, 7rem);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  color: var(--fr-text, #324E59);
+  animation: fr-year-reveal 1.8s ease-out both;
+}
+
+.fr-sparkle {
+  color: var(--fr-gold, #9B8255);
+  font-size: 1.4rem;
+  animation: fr-twinkle 3.5s ease-in-out infinite;
+}
+
+.fr-sparkle:last-child {
+  animation-delay: 1.2s;
+}
+
+@keyframes fr-year-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    letter-spacing: 0.14em;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: 0.03em;
+  }
+}
+
+@keyframes fr-twinkle {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+/* Homepage title */
+
+.fr-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.75rem, 4.5vw, 2.8rem);
+  font-weight: 400;
+  color: var(--fr-text, #324E59);
+  margin: 0.8rem 0 1rem;
+  line-height: 1.3;
+}
+
+.fr-sub {
+  max-width: 540px;
+  font-family: Georgia, serif;
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--fr-muted, #526E78);
+  line-height: 1.8;
+  margin: 0 0 1.6rem;
+}
+
+/* Flowing river animation */
+
+.fr-river {
+  display: block;
+  width: min(280px, 78vw);
+  height: auto;
+  margin: 0 auto 2rem;
+  overflow: visible;
+  animation: fr-river-flow 7s ease-in-out infinite;
+}
+
+.fr-river-layer {
+  fill: none;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  animation: fr-river-draw 2.4s ease-out both;
+}
+
+.fr-river-blue {
+  stroke: #68838C;
+  stroke-width: 1.8;
+}
+
+.fr-river-gold {
+  stroke: var(--fr-gold, #9B8255);
+  stroke-width: 1.2;
+  animation-delay: 0.4s;
+}
+
+@keyframes fr-river-draw {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fr-river-flow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+/* Music indicator */
+
+.fr-music {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 2rem;
+  opacity: 0.7;
+}
+
+.fr-music-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+.fr-music-bars span {
+  width: 2px;
+  border-radius: 1px;
+  background: var(--fr-gold, #9B8255);
+  animation: fr-music-wave 1.2s ease-in-out infinite;
+}
+
+.fr-music-bars span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.fr-music-bars span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.fr-music-bars span:nth-child(4) {
+  animation-delay: 0.15s;
+}
+
+.fr-music-bars span:nth-child(5) {
+  animation-delay: 0.35s;
+}
+
+@keyframes fr-music-wave {
+  0%, 100% { height: 3px; }
+  50% { height: 11px; }
+}
+
+.fr-music-label {
+  font-size: 0.65rem;
+  color: var(--fr-muted, #526E78);
+  letter-spacing: 0.1em;
+}
+
+/* Scroll indicator */
+
+.fr-scroll {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.fr-scroll-line {
+  width: 1px;
+  height: 28px;
+  background: linear-gradient(
+    to bottom,
+    var(--fr-gold, #9B8255),
+    transparent
+  );
+}
+
+.fr-scroll-text {
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  color: var(--fr-muted, #526E78);
+  text-transform: uppercase;
+}
+
+/* Letters to the Future */
+
 .fr-letters-entry {
   text-align: center;
   padding: 0 20px 65px;
 }
+
 .fr-letters-link {
   display: inline-flex;
   align-items: center;
   gap: 10px;
   color: var(--primary);
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   font-weight: 400;
   text-decoration: none;
   transition: opacity 0.2s ease;
 }
+
 .fr-letters-link:hover {
   opacity: 0.65;
 }
+
 .fr-letters-icon {
   font-size: 1.15rem;
-  color: #b99b8e;
+  color: var(--fr-gold, #9B8255);
 }
+
 .fr-letters-desc {
   margin: 8px 0 0;
-  color: #a99b88;
+  color: var(--fr-muted, #526E78);
   font-family: Georgia, serif;
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   font-style: italic;
   line-height: 1.7;
 }
 
-.fr-posts { max-width: 640px; margin: 0 auto; padding: 0 2rem 4rem; }
-.fr-posts-header { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 12px; border-bottom: 0.5px solid rgba(0,0,0,0.07); }
-.fr-posts-heading { font-size: 0.65rem; letter-spacing: 0.18em; color: #b0aa9a; text-transform: uppercase; }
-.fr-posts-all { font-size: 0.75rem; color: #c0b8a8; text-decoration: none; }
-.fr-post-item { display: flex; align-items: baseline; justify-content: space-between; padding: 14px 0; border-bottom: 0.5px solid rgba(0,0,0,0.05); text-decoration: none; gap: 12px; }
-.fr-post-item:hover .fr-post-title { color: #6a5a40; }
-.fr-post-left { display: flex; align-items: baseline; gap: 14px; flex: 1; min-width: 0; }
-.fr-post-tag { font-size: 0.6rem; color: #b8b0a0; letter-spacing: 0.1em; text-transform: uppercase; min-width: 38px; flex-shrink: 0; }
-.fr-post-title { font-size: 0.9rem; color: #1e1c18; font-weight: 400; line-height: 1.5; transition: color 0.2s; }
-.fr-post-meta { font-size: 0.7rem; color: #c0b8a8; white-space: nowrap; flex-shrink: 0; }
+/* Latest articles */
+
+.fr-posts {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 2rem 4rem;
+}
+
+.fr-posts-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.fr-posts-heading {
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  color: var(--secondary);
+  text-transform: uppercase;
+}
+
+.fr-posts-all {
+  font-size: 0.75rem;
+  color: var(--secondary);
+  text-decoration: none;
+}
+
+.fr-post-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  text-decoration: none;
+  gap: 12px;
+}
+
+.fr-post-item:hover .fr-post-title {
+  color: var(--fr-gold, #9B8255);
+}
+
+.fr-post-left {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex: 1;
+  min-width: 0;
+}
+
+.fr-post-tag {
+  font-size: 0.6rem;
+  color: var(--secondary);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  min-width: 38px;
+  flex-shrink: 0;
+}
+
+.fr-post-title {
+  font-size: 0.9rem;
+  color: var(--primary);
+  font-weight: 400;
+  line-height: 1.5;
+  transition: color 0.2s;
+}
+
+.fr-post-meta {
+  font-size: 0.7rem;
+  color: var(--secondary);
+  white-space: nowrap;
+}
+
+/* Mobile adaptation */
 
 @media (max-width: 768px) {
+  .fr-hero {
+    min-height: 68vh;
+    padding: 3rem 1rem 2rem;
+  }
+
+  .fr-newyear {
+    gap: 0.8rem;
+  }
+
+  .fr-sparkle {
+    font-size: 1rem;
+  }
+
+  .fr-sub {
+    font-size: 0.9rem;
+  }
+
   .fr-letters-entry {
     padding-bottom: 45px;
   }
+
+  .fr-posts {
+    padding: 0 1rem 3rem;
+  }
+
+  .fr-post-left {
+    gap: 8px;
+  }
+
+  .fr-post-meta {
+    font-size: 0.62rem;
+  }
 }
 
+/* Accessibility */
+
 @media (prefers-reduced-motion: reduce) {
+  .fr-year,
+  .fr-sparkle,
+  .fr-river,
+  .fr-river-layer,
   .fr-music-bars span {
     animation: none;
   }
 }
 </style>
 
+<!-- Multilingual homepage greeting -->
+
+{{- $heroTitle := "A New Year, A New Flow." -}}
+{{- $heroSub := "Exploring what’s next, building along the way." -}}
+
+{{- if eq .Lang "zh" -}}
+  {{- $heroTitle = "新岁启程，向远而行。" -}}
+  {{- $heroSub = "保持好奇，在探索中前行，在前行中创造。" -}}
+{{- else if eq .Lang "ja" -}}
+  {{- $heroTitle = "新しい年、新しい流れ。" -}}
+  {{- $heroSub = "未来を探りながら、歩みを進めていく。" -}}
+{{- else if eq .Lang "ko" -}}
+  {{- $heroTitle = "새로운 해, 새로운 흐름." -}}
+  {{- $heroSub = "새로운 가능성을 탐색하며 한 걸음씩 나아갑니다." -}}
+{{- else if eq .Lang "vi" -}}
+  {{- $heroTitle = "Năm mới, dòng chảy mới." -}}
+  {{- $heroSub = "Khám phá những điều mới và xây dựng trên mỗi bước đi." -}}
+{{- else if eq .Lang "fil" -}}
+  {{- $heroTitle = "Bagong Taon, Bagong Daloy." -}}
+  {{- $heroSub = "Tuklasin ang susunod at patuloy na lumikha." -}}
+{{- end -}}
+
+<!-- 2027 Hero -->
+
 <div class="fr-hero">
+
   <div class="fr-eyebrow">FlowAnRiver</div>
-  <div class="fr-title">AI & Crypto, Unfiltered</div>
-  <hr class="fr-rule">
-  <div class="fr-sub">No hype. Just honest takes<br>from someone building in the open.</div>
+
+  <div class="fr-newyear">
+    <span class="fr-sparkle" aria-hidden="true">✧</span>
+    <span class="fr-year">2027</span>
+    <span class="fr-sparkle" aria-hidden="true">✧</span>
+  </div>
+
+  <h1 class="fr-title">{{ $heroTitle }}</h1>
+
+  <p class="fr-sub">{{ $heroSub }}</p>
+
+  <svg
+    class="fr-river"
+    viewBox="0 0 300 48"
+    aria-hidden="true"
+  >
+    <path
+      class="fr-river-layer fr-river-blue"
+      pathLength="100"
+      d="M5 24 C55 24 75 5 125 16 S190 38 245 17 S284 12 295 15"
+    />
+    <path
+      class="fr-river-layer fr-river-gold"
+      pathLength="100"
+      d="M22 35 C72 15 106 40 150 28 S219 7 280 30"
+    />
+  </svg>
+
   <div class="fr-music">
-    <div class="fr-music-bars">
-      <span style="height:4px"></span><span style="height:9px"></span><span style="height:5px"></span><span style="height:11px"></span><span style="height:4px"></span>
+    <div class="fr-music-bars" aria-hidden="true">
+      <span style="height:4px"></span>
+      <span style="height:9px"></span>
+      <span style="height:5px"></span>
+      <span style="height:11px"></span>
+      <span style="height:4px"></span>
     </div>
     <div class="fr-music-label">now playing</div>
   </div>
+
   <div class="fr-scroll">
     <div class="fr-scroll-line"></div>
     <div class="fr-scroll-text">scroll</div>
   </div>
+
 </div>
 
 <!-- Letters to the Future -->
@@ -137,22 +492,31 @@
 <!-- Latest Stories -->
 
 <div class="fr-posts">
+
   <div class="fr-posts-header">
     <div class="fr-posts-heading">Latest</div>
-    <a class="fr-posts-all" href="/posts/">See all →</a>
+    <a class="fr-posts-all" href="{{ "posts/" | relLangURL }}">
+      See all →
+    </a>
   </div>
 
   {{- $pages := where site.RegularPages "Type" "in" site.Params.mainSections }}
   {{- $pages = where $pages "Params.hiddenInHomeList" "!=" "true" }}
 
   {{- range first 6 $pages }}
+
   <a class="fr-post-item" href="{{ .Permalink }}">
+
     <div class="fr-post-left">
-      <span class="fr-post-tag">{{ index .Params.tags 0 }}</span>
+      <span class="fr-post-tag">
+        {{ with .Params.tags }}{{ index . 0 }}{{ end }}
+      </span>
+
       <span class="fr-post-title">{{ .Title }}</span>
     </div>
 
     {{- $minutes := .ReadingTime -}}
+
     {{- if eq .Lang "zh" -}}
       {{- $chineseChars := len (findRE "[\u4e00-\u9fff]" .Plain) -}}
       {{- $minutes = int (math.Ceil (div (float $chineseChars) 400)) -}}
@@ -164,8 +528,11 @@
     <span class="fr-post-meta">
       {{ .Date.Format "Jan 2" }} · {{ $minutes }} min
     </span>
+
   </a>
+
   {{- end }}
+
 </div>
 
 {{ end }}
